@@ -1,46 +1,71 @@
-import { LayoutDashboard, Settings, Bell, CreditCard, User, ChartBar } from 'lucide-react'
+import {
+  Users,
+  ShoppingCart,
+  Wallet,
+  FolderKanban,
+  Building2,
+  MessageSquare,
+  LayoutDashboard
+} from 'lucide-react'
 
 export const AppConfig = {
   app: {
-    name: 'Electron Starter',
+    name: 'ArdhiFlow',
     description: 'A boilerplate for building desktop apps with Vite, React, and Electron.',
-    version: '1.0.0',
-    author: 'Your Name',
+    logo: "/logo.png",
+    favicon: "/icon.png",
+    version: '0.1.0',
+    author: 'Charles Nkonoki',
   },
 }
 
 // ─── Path constants ────────────────────────────────────────────────────────────
 // Use these everywhere instead of raw strings to avoid typos.
 
+// ─── Route constants ───────────────────────────────────────────────────────────
 export const ROUTES = {
   dashboard:              '/',
-  analytics:              '/analytics',
-  settings:               '/settings',
-  settingsGeneral:        '/settings/general',
-  settingsProfile:        '/settings/profile',
-  settingsNotifications:  '/settings/notifications',
-  settingsBilling:        '/settings/billing',
+  contacts:               '/contacts',
+  sales:                  '/sales',
+  salesContracts:           '/sales/contracts',
+  salesLeaderBoard:       '/sales/leader-board',
+  finance:                '/finance',
+  financeReceipts:        '/finance/receipts',
+  financeExpenses:        '/finance/expenses',
+  financeReminder:        '/finance/reminder',
+  financeReconciliation:  '/finance/reconciliation',
+  financeAging:           '/finance/aging',
+  projects:               '/projects',
+  suppliers:              '/suppliers',
+  messaging:              '/messaging',
 } as const
 
+// ─── Page imports ──────────────────────────────────────────────────────────────
+// Add / create these files to match your actual pages
+import Dashboard          from '@renderer/pages/Dashboard'
+import Contacts           from '@renderer/pages/contacts/contact'
+import SalesContracts     from '@renderer/pages/sales/contracts'
+import SalesLeaderBoard   from '@renderer/pages/sales/leaderboard'
+import FinanceReceipts    from '@renderer/pages/finance/Receipts'
+import FinanceExpenses    from '@renderer/pages/finance/Expenses'
+import FinanceReminder    from '@renderer/pages/finance/reminder'
+import FinanceReconciliation from '@renderer/pages/finance/reconciliation'
+import FinanceAging       from '@renderer/pages/finance/Aging'
+import Projects           from '@renderer/pages/projects/project'
+import Suppliers          from '@renderer/pages/suppliers/supplier'
+import Messaging          from '@renderer/pages/messaging/messages'
+
+import { AppRoute } from '@renderer/router/router-types'
+
 // ─── Route config ──────────────────────────────────────────────────────────────
-// This is the SINGLE place to add, remove, or reorder routes.
-// The router, sidebar, and breadcrumbs are all derived from this array.
+// Router, sidebar, and breadcrumbs are all derived from this array.
 //
 // Rules:
 //  • `path`    — absolute path for top-level routes, relative segment for children
-//  • `element` — lazy or eager component. On a parent with children, this becomes
-//                the index route (rendered when the parent path is matched exactly).
-//                If omitted on a parent, the first child is shown at the index.
+//  • `element` — lazy or eager component. On a parent with children, omit this
+//                to have the router redirect to the first child (see Sales/Finance).
 //  • `showInSidebar` — controls NavMain visibility
 //  • `roles`   — coarse access control; checked in ProtectedLayout if needed
-
-import Dashboard          from '@renderer/pages/Dashboard'
-import Analytics          from '@renderer/pages/Analytics'
-import SettingsGeneral    from '@renderer/pages/settings/General'
-import SettingsProfile    from '@renderer/pages/settings/Profile'
-import SettingsNotifications from '@renderer/pages/settings/Notifications'
-import SettingsBilling    from '@renderer/pages/settings/Billing'
-import { AppRoute } from '@renderer/router/router-types'
 
 export const APP_ROUTES: AppRoute[] = [
   {
@@ -50,56 +75,104 @@ export const APP_ROUTES: AppRoute[] = [
     icon: LayoutDashboard,
     element: Dashboard,
     showInSidebar: true,
-    roles: ['admin', 'user']
+    roles: ['admin', 'user'],
   },
   {
-    id: 'analytics',
-    label: 'Analytics',
-    path: ROUTES.analytics,
-    icon: ChartBar,
-    element: Analytics,
+    id: 'contacts',
+    label: 'Contact',
+    path: ROUTES.contacts,
+    icon: Users,
+    element: Contacts,
+    showInSidebar: true,
+    roles: ['admin', 'user'],
+  },
+  {
+    id: 'sales',
+    label: 'Sales',
+    path: ROUTES.sales,
+    icon: ShoppingCart,
     showInSidebar: true,
     roles: ['admin', 'user'],
     children: [
       {
-        id: 'settings-notifications',
-        path: 'notifications',
-        label: 'Notifications',
-        icon: Bell,
-        element: SettingsNotifications
-      }
-    ]
+        id: 'sales-contracts',
+        path: 'contracts',
+        label: 'Contracts',
+        element: SalesContracts,
+      },
+      {
+        id: 'sales-leader-board',
+        path: 'leader-board',
+        label: 'Leader Board',
+        element: SalesLeaderBoard,
+      },
+    ],
   },
   {
-    id: 'settings',
-    label: 'Settings',
-    path: ROUTES.settings,
-    icon: Settings,
+    id: 'finance',
+    label: 'Finance',
+    path: ROUTES.finance,
+    icon: Wallet,
     showInSidebar: true,
     roles: ['admin', 'user'],
-    // No top-level element → router redirects to first child (general)
     children: [
       {
-        id: 'settings-general',
-        path: 'general',
-        label: 'General',
-        icon: Settings,
-        element: SettingsGeneral
+        id: 'finance-receipts',
+        path: 'receipts',
+        label: 'Receipts',
+        element: FinanceReceipts,
       },
       {
-        id: 'settings-profile',
-        path: 'profile',
-        label: 'Profile',
-        icon: User,
-        element: SettingsProfile
+        id: 'finance-expenses',
+        path: 'expenses',
+        label: 'Expenses',
+        element: FinanceExpenses,
       },
       {
-        id: 'settings-billing',
-        path: 'billing',
-        label: 'Billing',
-        icon: CreditCard,
-        element: SettingsBilling
-      }
-    ]
-  }
+        id: 'finance-reminder',
+        path: 'reminder',
+        label: 'Reminder',
+        element: FinanceReminder,
+      },
+      {
+        id: 'finance-reconciliation',
+        path: 'reconciliation',
+        label: 'Reconciliation',
+        element: FinanceReconciliation,
+      },
+      {
+        id: 'finance-aging',
+        path: 'aging',
+        label: 'Debtor Aging',
+        element: FinanceAging,
+      },
+    ],
+  },
+  {
+    id: 'projects',
+    label: 'Project',
+    path: ROUTES.projects,
+    icon: FolderKanban,
+    element: Projects,
+    showInSidebar: true,
+    roles: ['admin', 'user'],
+  },
+  {
+    id: 'suppliers',
+    label: 'Supplier',
+    path: ROUTES.suppliers,
+    icon: Building2,
+    element: Suppliers,
+    showInSidebar: true,
+    roles: ['admin', 'user'],
+  },
+  {
+    id: 'messaging',
+    label: 'Messages',
+    path: ROUTES.messaging,
+    icon: MessageSquare,
+    element: Messaging,
+    showInSidebar: true,
+    roles: ['admin', 'user'],
+  },
 ]

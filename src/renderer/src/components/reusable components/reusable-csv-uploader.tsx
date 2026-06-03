@@ -204,7 +204,7 @@ export interface CsvFieldConfig<TInsert extends Record<string, unknown>> {
 }
 
 export interface CsvUploaderProps<TInsert extends Record<string, unknown>> {
-  /** Name of the entity being uploaded, e.g. "Contacts". Only used for copy. */
+  /** Name of the entity being uploaded, e.g. "Contact". Only used for copy. */
   entityName: string;
   /** Configuration for the columns based on Drizzle's $inferInsert type. */
   fields: CsvFieldConfig<TInsert>[];

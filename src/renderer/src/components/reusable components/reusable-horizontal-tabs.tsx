@@ -76,7 +76,7 @@ const tabsData: TabItem[] = [
   },
   {
     value: "tab-2",
-    label: "Projects",
+    label: "Project",
     icon: PanelsTopLeftIcon,
     content: (
       <p className="p-4 text-center text-xs text-muted-foreground">
