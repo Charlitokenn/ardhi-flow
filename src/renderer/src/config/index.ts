@@ -24,6 +24,7 @@ export const AppConfig = {
 
 // ─── Route constants ───────────────────────────────────────────────────────────
 export const ROUTES = {
+  orgSelect: '/org-select',
   dashboard:              '/',
   contacts:               '/contacts',
   sales:                  '/sales',
