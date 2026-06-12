@@ -1,7 +1,8 @@
 import { JSX } from 'react'
-import { SignUp } from '@clerk/react'
 
-const SignUpPage = (): JSX.Element => {
-  return <SignUp routing="hash" signInUrl="/sign-in" />
+const SignUp = () : JSX.Element => {
+  return (
+    <div>SignUp</div>
+  )
 }
-export default SignUpPage
+export default SignUp

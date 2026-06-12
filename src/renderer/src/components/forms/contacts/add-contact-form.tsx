@@ -1,14 +1,20 @@
 'use client'
 
 import z from "zod";
-import { useEffect, useMemo, useRef, useState, useTransition } from "react";
-import { MultiStepForm } from "../../reusable components/reusable-multistep-form";
-import { SheetClose } from "@/components/ui/sheet";
-import { useToast } from "@/components/reusable components/toast-context";
-import { getLocationsDataset } from "@/lib/actions/catalog/location-options.actions";
-import { CreateContact } from "@/lib/actions/tenants/contacts.actions";
-import { useRouter } from "next/navigation";
-import {IDOptions, RelationshipOptions, GenderOptions} from "@/lib/constants";
+import { useEffect, useMemo, useRef, useState, useTransition } from 'react'
+import {
+  FormSelectOption,
+  FormStep,
+  MultiStepForm
+} from '../../reusable components/reusable-multistep-form'
+import { useToast } from '@renderer/hooks/use-toast'
+import { SheetClose } from '@renderer/components/ui/sheet'
+// import { SheetClose } from "@/components/ui/sheet";
+// import { useToast } from "@/components/reusable components/toast-context";
+// import { getLocationsDataset } from "@/lib/actions/catalog/location-options.actions";
+// import { CreateContact } from "@/lib/actions/tenants/contacts.actions";
+// import { useRouter } from "next/navigation";
+// import {IDOptions, RelationshipOptions, GenderOptions} from "@/lib/constants";
 
 const contactDetailsSchema = z.object({
     fullName: z.string().min(2, "Contact name must be at least 2 characters"),

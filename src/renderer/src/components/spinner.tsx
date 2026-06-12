@@ -1,10 +1,19 @@
 import { LoaderCircleIcon, LoaderIcon, LoaderPinwheelIcon, type LucideProps } from 'lucide-react'
 import { cn } from '@renderer/lib/utils'
+import { AppConfig } from '@renderer/config'
 
 type SpinnerVariantProps = Omit<SpinnerProps, 'variant'>
 
 const Default = ({ className, ...props }: SpinnerVariantProps) => (
   <LoaderIcon className={cn('animate-spin', className)} {...props} />
+)
+
+const LogoIcon = ({ className }: SpinnerVariantProps) => (
+  <img
+    src={AppConfig.app.favicon}
+    alt={AppConfig.app.name}
+    className={className}
+  />
 )
 
 const Circle = ({ className, ...props }: SpinnerVariantProps) => (
@@ -215,6 +224,7 @@ const Infinite = ({ size = 24, ...props }: SpinnerVariantProps) => (
 export type SpinnerProps = LucideProps & {
   variant?:
     | 'default'
+    | 'logo-icon'
     | 'circle'
     | 'pinwheel'
     | 'circle-filled'
@@ -240,6 +250,8 @@ export const Spinner = ({ variant, ...props }: SpinnerProps) => {
       return <Bars {...props} />
     case 'infinite':
       return <Infinite {...props} />
+    case 'logo-icon':
+      return <LogoIcon {...props} />
     default:
       return <Default {...props} />
   }

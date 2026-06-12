@@ -8,6 +8,7 @@ import { AppConfig } from '@renderer/config'
 import { NuqsAdapter } from 'nuqs/adapters/react-router/v7'
 import { ThemeProvider } from '@renderer/components/theme-provider'
 
+
 const PUBLISHABLE_KEY = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY
 
 if (!PUBLISHABLE_KEY) {
@@ -27,9 +28,7 @@ export default function RootLayout() {
       publishableKey={PUBLISHABLE_KEY}
       routerPush={(to) => navigate(to)}
       routerReplace={(to) => navigate(to, { replace: true })}
-      appearance={{
-        theme: shadcn,
-      }}
+      appearance={{ theme: shadcn }}
     >
       <ThemeProvider defaultTheme="light" storageKey="vite-ui-theme">
         <NuqsAdapter>
