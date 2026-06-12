@@ -20,7 +20,7 @@ function requireEnv(key: string): string {
 
 export const env = {
   clerkPublishableKey: requireEnv('VITE_CLERK_PUBLISHABLE_KEY'),
-  supabaseUrl: requireEnv('VITE_SUPABASE_URL'),
-  supabasePublishableKey: requireEnv('VITE_SUPABASE_PUBLISHABLE_KEY'),
+  // supabaseUrl: requireEnv('VITE_SUPABASE_URL'),
+  // supabasePublishableKey: requireEnv('VITE_SUPABASE_PUBLISHABLE_KEY'),
   orgGatewayUrl: requireEnv('VITE_ORG_GATEWAY_URL')
 } as const

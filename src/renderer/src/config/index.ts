@@ -7,17 +7,21 @@ import {
   MessageSquare,
   LayoutDashboard
 } from 'lucide-react'
+import logoLight from '../../../../resources/logo-light.png?asset'
+import logoDark from '../../../../resources/logo-dark.png?asset'
+import favicon from '../../../../resources/icon.png?asset'
 
 export const AppConfig = {
   app: {
     name: 'ArdhiFlow',
     description: 'A boilerplate for building desktop apps with Vite, React, and Electron.',
-    logo: "/logo.png",
-    favicon: "/icon.png",
+    darkLogo: logoDark,
+    lightLogo: logoLight,
+    favicon: favicon,
     version: '0.1.0',
-    author: 'Charles Nkonoki',
-  },
-}
+    author: 'Charles Nkonoki'
+  }
+} as const
 
 // ─── Path constants ────────────────────────────────────────────────────────────
 // Use these everywhere instead of raw strings to avoid typos.

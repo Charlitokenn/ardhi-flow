@@ -41,8 +41,8 @@ export const router = createHashRouter([
         // ── Public tree (sign-in / sign-up) ───────────────────────────────────
         element: <PublicLayout />,
         children: [
-          { path: '/sign-in/*', element: <SignInPage /> },
-          { path: '/sign-up/*', element: <SignUpPage /> }
+          { path: '/sign-in/*', element: <SignInPage />, handle: { label: 'Sign In', id: 'sign-in' } },
+          { path: '/sign-up/*', element: <SignUpPage />, handle: { label: 'Sign Up', id: 'sign-up' } }
         ]
       },
       { path: '*', element: <NotFound /> }
